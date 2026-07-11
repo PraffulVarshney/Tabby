@@ -1,18 +1,14 @@
-# TabMate
+# Tabby
 
-TabMate keeps ChatGPT or Gemini next to the page you are reading. Open the Chrome side panel from the extension icon or a keyboard shortcut, then use the provider session already available in your browser.
+Tabby keeps ChatGPT or Gemini next to the page you are reading. Open the Chrome side panel from the extension icon or a keyboard shortcut, then use the provider session already available in your browser.
 
-> TabMate is an independent project. It is not affiliated with, endorsed by, or sponsored by OpenAI or Google.
-
-## Current status
-
-This project is an early extension intended for local testing and review before a Chrome Web Store submission. ChatGPT and Gemini were verified in the original proof of concept. Provider support can change without notice because it depends on each provider continuing to work inside an extension iframe.
+> Tabby is an independent project. It is not affiliated with, endorsed by, or sponsored by OpenAI or Google.
 
 ## Features
 
 - Native Chrome side panel that stays beside the current tab.
 - ChatGPT and Gemini provider switcher.
-- Uses the provider session available in Chrome; no API key or TabMate account.
+- Uses the provider session available in Chrome; no API key or Tabby account.
 - Close button inside the panel.
 - Keyboard shortcut: `Command+Shift+Y` on macOS and `Ctrl+Shift+Y` on other platforms.
 - Remembers the last provider selected, locally in Chrome.
@@ -23,15 +19,15 @@ This project is an early extension intended for local testing and review before 
 2. Open `chrome://extensions` in Chrome.
 3. Enable **Developer mode**.
 4. Choose **Load unpacked** and select this repository directory.
-5. Click the TabMate toolbar icon, or use the keyboard shortcut.
+5. Click the Tabby toolbar icon, or use the keyboard shortcut.
 
 Change the shortcut in `chrome://extensions/shortcuts`. Chrome may reject a shortcut that conflicts with a browser or operating-system command.
 
 ## How it works
 
-TabMate is a Manifest V3 extension. Its native Chrome side panel loads the selected provider in an iframe. A narrowly scoped declarative network rule removes frame-restriction headers only from ChatGPT and Gemini iframe responses, because neither provider offers this embedding flow as a supported integration.
+Tabby is a Manifest V3 extension. Its native Chrome side panel loads the selected provider in an iframe. A narrowly scoped declarative network rule removes frame-restriction headers only from ChatGPT and Gemini iframe responses, because neither provider offers this embedding flow as a supported integration.
 
-This is intentionally a small, local-first project. It does not read the page you have open, send content to a TabMate server, or add page context to your chat.
+This is intentionally a small, local-first project. It does not read the page you have open, send content to a Tabby server, or add page context to your chat.
 
 ## Known limitations
 

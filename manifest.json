@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "TabMate",
+  "name": "Tabby",
   "version": "0.2.0",
   "description": "Use your ChatGPT or Gemini session from Chrome's side panel.",
   "minimum_chrome_version": "141",
@@ -18,7 +18,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Open TabMate",
+    "default_title": "Open Tabby",
     "default_icon": {
       "16": "assets/icon-16.png",
       "32": "assets/icon-32.png"
@@ -27,7 +27,9 @@
   "commands": {
     "_execute_action": {
       "suggested_key": {
-        "default": "Ctrl+Shift+Y"
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y",
+        "windows": "Ctrl+Shift+Y"
       }
     }
   },

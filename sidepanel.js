@@ -71,7 +71,7 @@ async function loadProvider(providerId, { persist = true } = {}) {
   }, 8000);
 }
 
-function checkLoadResult(provider, timedOut) {
+function checkLoadResult(provider, timedOut, retryCount = 0) {
   try {
     const doc = frame.contentDocument;
     const win = frame.contentWindow;
@@ -82,6 +82,10 @@ function checkLoadResult(provider, timedOut) {
     }
 
     if (doc && doc.body && doc.body.innerHTML.trim() === "") {
+      if (retryCount < 3) {
+        setTimeout(() => checkLoadResult(provider, timedOut, retryCount + 1), 2000);
+        return;
+      }
       showOverlay(
         "Empty or blocked",
         `${provider.name} loaded but its body is empty. The provider may be blocking framing.`

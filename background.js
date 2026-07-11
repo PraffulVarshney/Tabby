@@ -12,6 +12,6 @@ chrome.runtime.onMessage.addListener((message) => {
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.commands.getAll().then((commands) => {
-    console.log("TabMate installed. Registered shortcuts:", commands);
+    console.log("Tabby installed. Registered shortcuts:", commands);
   });
 });
