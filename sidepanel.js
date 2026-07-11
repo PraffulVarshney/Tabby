@@ -1,0 +1,152 @@
+const PROVIDERS = {
+  chatgpt: {
+    name: "ChatGPT",
+    url: "https://chatgpt.com",
+  },
+  gemini: {
+    name: "Gemini",
+    url: "https://gemini.google.com",
+  },
+};
+
+const DEFAULT_PROVIDER = "chatgpt";
+const frame = document.getElementById("provider-frame");
+const status = document.getElementById("status");
+const overlay = document.getElementById("overlay");
+const overlayTitle = document.getElementById("overlay-title");
+const overlayDetail = document.getElementById("overlay-detail");
+
+let currentProvider = DEFAULT_PROVIDER;
+let loadTimeout = null;
+
+function setStatus(text) {
+  status.textContent = text;
+}
+
+function showOverlay(title, detail) {
+  overlayTitle.textContent = title;
+  overlayDetail.textContent = detail;
+  overlay.classList.add("visible");
+}
+
+function hideOverlay() {
+  overlay.classList.remove("visible");
+}
+
+function getProvider() {
+  return PROVIDERS[currentProvider];
+}
+
+function setActiveProviderButton() {
+  document.querySelectorAll("button[data-provider]").forEach((button) => {
+    button.classList.toggle("active", button.dataset.provider === currentProvider);
+  });
+}
+
+async function loadProvider(providerId, { persist = true } = {}) {
+  if (!PROVIDERS[providerId]) {
+    return;
+  }
+
+  currentProvider = providerId;
+  const provider = getProvider();
+
+  if (persist) {
+    await chrome.storage.local.set({ providerId });
+  }
+
+  setActiveProviderButton();
+  hideOverlay();
+  setStatus(`Loading ${provider.name} ...`);
+
+  clearTimeout(loadTimeout);
+  frame.src = "about:blank";
+
+  setTimeout(() => {
+    frame.src = provider.url;
+  }, 100);
+
+  loadTimeout = setTimeout(() => {
+    checkLoadResult(provider, true);
+  }, 8000);
+}
+
+function checkLoadResult(provider, timedOut) {
+  try {
+    const doc = frame.contentDocument;
+    const win = frame.contentWindow;
+
+    if (!doc && !win) {
+      setStatus(`${provider.name} — cross-origin iframe (check visually)`);
+      return;
+    }
+
+    if (doc && doc.body && doc.body.innerHTML.trim() === "") {
+      showOverlay(
+        "Empty or blocked",
+        `${provider.name} loaded but its body is empty. The provider may be blocking framing.`
+      );
+      setStatus(`Blocked: ${provider.name}`);
+      return;
+    }
+
+    // A same-origin document is only expected while the iframe is resetting.
+  } catch (error) {
+    if (timedOut) {
+      setStatus(`${provider.name} loaded in a cross-origin iframe`);
+    } else {
+      setStatus(`${provider.name} — ${error.message}`);
+    }
+  }
+}
+
+frame.addEventListener("load", () => {
+  clearTimeout(loadTimeout);
+  setTimeout(() => checkLoadResult(getProvider(), false), 1500);
+});
+
+frame.addEventListener("error", () => {
+  const provider = getProvider();
+  showOverlay("Provider failed to load", `Unable to load ${provider.name} in the side panel.`);
+  setStatus(`Error: ${provider.name}`);
+});
+
+document.querySelectorAll("button[data-provider]").forEach((button) => {
+  button.addEventListener("click", () => {
+    loadProvider(button.dataset.provider).catch((error) => {
+      setStatus(`Could not switch providers: ${error.message}`);
+    });
+  });
+});
+
+document.getElementById("reload").addEventListener("click", () => {
+  loadProvider(currentProvider, { persist: false }).catch((error) => {
+    setStatus(`Could not reload provider: ${error.message}`);
+  });
+});
+
+document.getElementById("close").addEventListener("click", async () => {
+  try {
+    const currentWindow = await chrome.windows.getCurrent();
+    chrome.runtime.sendMessage({
+      type: "close-side-panel",
+      windowId: currentWindow.id,
+    });
+  } catch (error) {
+    setStatus(`Could not close the side panel: ${error.message}`);
+  }
+});
+
+window.addEventListener("securitypolicyviolation", (event) => {
+  console.log("CSP violation:", event.blockedURI, event.violatedDirective);
+  showOverlay(
+    "CSP blocked embedding",
+    `Directive: ${event.violatedDirective}. URI: ${event.blockedURI}`
+  );
+});
+
+chrome.storage.local.get({ providerId: DEFAULT_PROVIDER }).then(({ providerId }) => {
+  return loadProvider(providerId, { persist: false });
+}).catch((error) => {
+  setStatus(`Could not load provider: ${error.message}`);
+});
