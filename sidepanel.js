@@ -18,6 +18,7 @@ const overlayDetail = document.getElementById("overlay-detail");
 
 let currentProvider = DEFAULT_PROVIDER;
 let loadTimeout = null;
+let currentLoadId = 0;
 
 function setStatus(text) {
   status.textContent = text;
@@ -61,17 +62,21 @@ async function loadProvider(providerId, { persist = true } = {}) {
 
   clearTimeout(loadTimeout);
   frame.src = "about:blank";
+  currentLoadId++;
+  const loadId = currentLoadId;
 
   setTimeout(() => {
     frame.src = provider.url;
   }, 100);
 
   loadTimeout = setTimeout(() => {
-    checkLoadResult(provider, true);
+    checkLoadResult(provider, true, loadId);
   }, 8000);
 }
 
-function checkLoadResult(provider, timedOut, retryCount = 0) {
+function checkLoadResult(provider, timedOut, loadId, retryCount = 0) {
+  if (loadId !== currentLoadId) return; // Abort if a new load started
+
   try {
     const doc = frame.contentDocument;
     const win = frame.contentWindow;
@@ -81,9 +86,9 @@ function checkLoadResult(provider, timedOut, retryCount = 0) {
       return;
     }
 
-    if (doc && doc.body && doc.body.innerHTML.trim() === "") {
+    if (doc?.body?.innerHTML.trim() === "") {
       if (retryCount < 3) {
-        setTimeout(() => checkLoadResult(provider, timedOut, retryCount + 1), 2000);
+        setTimeout(() => checkLoadResult(provider, timedOut, loadId, retryCount + 1), 2000);
         return;
       }
       showOverlay(
@@ -106,7 +111,8 @@ function checkLoadResult(provider, timedOut, retryCount = 0) {
 
 frame.addEventListener("load", () => {
   clearTimeout(loadTimeout);
-  setTimeout(() => checkLoadResult(getProvider(), false), 1500);
+  const loadId = currentLoadId;
+  setTimeout(() => checkLoadResult(getProvider(), false, loadId), 1500);
 });
 
 frame.addEventListener("error", () => {

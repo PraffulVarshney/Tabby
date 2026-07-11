@@ -1,83 +1,73 @@
 # Tabby
 
-Tabby keeps ChatGPT or Gemini next to the page you are reading. Open the Chrome side panel from the extension icon or a keyboard shortcut, then use the provider session already available in your browser.
+Tabby is a Manifest V3 Chrome Extension that brings your favorite AI assistants right next to your active tab. Access your existing ChatGPT or Gemini sessions seamlessly in a native Chrome side panel via a click or a keyboard shortcut.
 
-> Tabby is an independent project. It is not affiliated with, endorsed by, or sponsored by OpenAI or Google.
+> **Disclaimer:** Tabby is an independent project. It is not affiliated with, endorsed by, or sponsored by OpenAI or Google.
 
-## Features
+![Tabby Preview](assets/preview.png)
 
-- Native Chrome side panel that stays beside the current tab.
-- ChatGPT and Gemini provider switcher.
-- Uses the provider session available in Chrome; no API key or Tabby account.
-- Close button inside the panel.
-- Keyboard shortcut: `Command+Shift+Y` on macOS and `Ctrl+Shift+Y` on other platforms.
-- Remembers the last provider selected, locally in Chrome.
+---
 
-## Install locally
+## ✨ Features
+
+- **Side-by-Side Context:** A native Chrome side panel that stays beside the current tab, so you never lose context.
+- **Provider Switcher:** Easily switch between ChatGPT and Gemini on the fly.
+- **Keyboard Shortcuts:** Quick access using `Command+Shift+Y` (macOS) or `Ctrl+Shift+Y` (Windows/Linux).
+- **Persistent State:** Remembers your last selected provider automatically.
+
+
+> **Why use Tabby?**
+> - **100% Free & No Setup:** No API keys, no logins, and no new accounts required. It's completely free of cost.
+> - **Familiar UI/UX:** The interface is exactly the same as the standard ChatGPT and Gemini websites you're already used to.
+> - **Privacy First:** Tabby stores absolutely no data, reads none of your tabs, and has no backend server.
+
+---
+
+## 🛠️ How it Works
+
+Tabby uses Chrome's `sidePanel` and `declarativeNetRequest` APIs to securely frame your existing AI sessions. Because ChatGPT and Gemini usually prevent framing, Tabby applies a narrowly scoped network rule to strip frame-restriction headers—allowing them to work smoothly in the side panel. 
+
+![How it works](assets/flowchart.png)
+
+---
+
+## 🚀 Installation
 
 1. Download or clone this repository.
-2. Open `chrome://extensions` in Chrome.
-3. Enable **Developer mode**.
-4. Choose **Load unpacked** and select this repository directory.
-5. Click the Tabby toolbar icon, or use the keyboard shortcut.
+2. Open Chrome and go to `chrome://extensions`.
+3. Enable **Developer mode** in the top right corner.
+4. Click **Load unpacked** and select the directory containing this repository.
+5. Click the Tabby toolbar icon, or use the keyboard shortcut to open the panel!
 
-Change the shortcut in `chrome://extensions/shortcuts`. Chrome may reject a shortcut that conflicts with a browser or operating-system command.
+*(Tip: You can change the keyboard shortcut directly at `chrome://extensions/shortcuts`)*
 
-## How it works
+---
 
-Tabby is a Manifest V3 extension. Its native Chrome side panel loads the selected provider in an iframe. A narrowly scoped declarative network rule removes frame-restriction headers only from ChatGPT and Gemini iframe responses, because neither provider offers this embedding flow as a supported integration.
+## 🔒 Permissions Breakdown
 
-This is intentionally a small, local-first project. It does not read the page you have open, send content to a Tabby server, or add page context to your chat.
+Tabby requires minimal permissions, each with a specific purpose:
 
-## Known limitations
-
-- Provider pages can change their framing, login, or session behavior at any time. This can break the extension without a code change on this side.
-- The extension relies on your existing provider session. If a provider asks you to sign in, complete the provider's own sign-in flow.
-- Only ChatGPT and Gemini are included because they passed the local POC. Claude is not included because it has not passed a live side-panel test. Perplexity is not included because it refused to connect during testing.
-- The in-panel close button requires Chrome 141 or newer.
-- The extension does not work on Chrome internal pages, the Chrome Web Store, or other browser-restricted pages.
-
-## Permissions
-
-| Permission | Why it is needed |
+| Permission | Purpose |
 | --- | --- |
-| `sidePanel` | Opens the chat beside the active tab. |
-| `tabs` | Finds the active tab when a keyboard shortcut opens the panel. |
-| `storage` | Saves the last provider choice locally. |
-| `declarativeNetRequest` | Applies the narrowly scoped iframe header rule. |
-| Host access to ChatGPT and Gemini | Allows the selected provider to render in the side panel. |
+| `sidePanel` | To open the chat interface natively beside your active tab. |
+| `storage` | To locally save your last chosen provider setting. |
+| `declarativeNetRequest` | To strip iframe restriction headers securely via `rules.json`. |
+| `Host access` | Restricted strictly to `chatgpt.com` and `gemini.google.com` to allow framing. |
 
-See [PRIVACY.md](PRIVACY.md) for the privacy policy.
+*See [PRIVACY.md](PRIVACY.md) for the full privacy policy.*
 
-## Development checks
+---
 
-This project has no build step. Before packaging, run:
+## ⚠️ Known Limitations
 
-```bash
-node --check background.js
-node --check sidepanel.js
-node -e "JSON.parse(require('fs').readFileSync('manifest.json', 'utf8')); console.log('manifest JSON valid')"
-```
+- **Provider Changes:** Changes to provider login, framing, or session behavior might break the extension without warning.
+- **Authentication:** Tabby relies on your active browser session. If logged out, you must sign in via the provider's standard flow.
+- **Supported Providers:** Only ChatGPT and Gemini are fully supported. Others (like Claude or Perplexity) either block framing aggressively or failed initial testing.
+- **Restricted Pages:** Chrome prevents side panels and extensions from running on internal pages (like `chrome://` URLs) or the Chrome Web Store.
 
-Then reload the unpacked extension in `chrome://extensions` and test:
+---
 
-1. Opening from the toolbar icon.
-2. Opening from the keyboard shortcut.
-3. Closing from the panel's `x` button.
-4. Switching between ChatGPT and Gemini.
-5. Signing in or signing out with each provider.
-
-## Chrome Web Store checklist
-
-Before submitting, complete the following outside this repository:
-
-1. Choose an open-source license if you plan to publish the source code publicly.
-2. Publish `PRIVACY.md` at a stable public URL and use that URL in the store listing.
-3. Add a support email address and support URL.
-4. Create the required store screenshots and promotional images from the final UI.
-5. Re-test on the current stable Chrome release and verify the provider framing behavior.
-6. Complete the Chrome Web Store privacy disclosures accurately.
 
 ## License
 
-No license has been selected yet. Add one before publishing this repository publicly.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
