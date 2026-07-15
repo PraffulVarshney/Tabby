@@ -1,5 +1,7 @@
 # Tabby
 
+[![Available in the Chrome Web Store](https://img.shields.io/chrome-web-store/v/kfmoibcgclabojgmfgflmnnfciioeemf.svg)](https://chromewebstore.google.com/detail/tabby/kfmoibcgclabojgmfgflmnnfciioeemf)
+
 Tabby is a Manifest V3 Chrome Extension that brings your favorite AI assistants right next to your active tab. Access your existing ChatGPT or Gemini sessions seamlessly in a native Chrome side panel via a click or a keyboard shortcut.
 
 > **Disclaimer:** Tabby is an independent project. It is not affiliated with, endorsed by, or sponsored by OpenAI or Google.
@@ -33,6 +35,10 @@ Tabby uses Chrome's `sidePanel` and `declarativeNetRequest` APIs to securely fra
 
 ## 🚀 Installation
 
+**Recommended: Install from the Chrome Web Store**
+[Download Tabby on the Chrome Web Store](https://chromewebstore.google.com/detail/tabby/kfmoibcgclabojgmfgflmnnfciioeemf)
+
+**Install Locally (For Developers):**
 1. Download or clone this repository.
 2. Open Chrome and go to `chrome://extensions`.
 3. Enable **Developer mode** in the top right corner.
