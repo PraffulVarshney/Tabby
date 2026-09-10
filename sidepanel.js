@@ -152,6 +152,42 @@ window.addEventListener("securitypolicyviolation", (event) => {
   );
 });
 
+async function initWelcomeBanner() {
+  const isMac = /Mac/i.test(navigator.platform || navigator.userAgent);
+  const shortcutHint = document.getElementById("shortcut-hint");
+  if (shortcutHint) {
+    shortcutHint.textContent = isMac ? "Cmd + Shift + K" : "Ctrl + Shift + K";
+  }
+
+  const { hasSeenWelcome } = await chrome.storage.local.get({ hasSeenWelcome: false });
+  const banner = document.getElementById("welcome-banner");
+  if (!hasSeenWelcome && banner) {
+    banner.style.display = "block";
+  }
+}
+
+function dismissWelcomeBanner({ persist = true } = {}) {
+  const banner = document.getElementById("welcome-banner");
+  if (banner) {
+    banner.style.display = "none";
+  }
+  if (persist) {
+    chrome.storage.local.set({ hasSeenWelcome: true }).catch(console.error);
+  }
+}
+
+document.getElementById("dismiss-welcome")?.addEventListener("click", () => {
+  dismissWelcomeBanner({ persist: false });
+});
+document.getElementById("got-it-btn")?.addEventListener("click", () => {
+  dismissWelcomeBanner({ persist: true });
+});
+document.getElementById("open-shortcuts")?.addEventListener("click", () => {
+  chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
+});
+
+initWelcomeBanner().catch(console.error);
+
 chrome.storage.local.get({ providerId: DEFAULT_PROVIDER }).then(({ providerId }) => {
   return loadProvider(providerId, { persist: false });
 }).catch((error) => {

@@ -112,6 +112,101 @@
     #overlay.visible { display: flex; }
     #overlay p { font-size: 13px; line-height: 1.5; max-width: 320px; }
     #overlay .error { color: #e94560; font-weight: 600; margin-bottom: 8px; }
+
+    /* Welcome Onboarding Banner */
+    .welcome-banner {
+      background: #141c2c;
+      border-bottom: 1px solid #28364e;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.4;
+      animation: slideDown 0.25s ease-out;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .welcome-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      color: #79a8ff;
+      font-size: 13px;
+    }
+    .welcome-close {
+      background: none;
+      border: none;
+      color: #8b9bb4;
+      font-size: 18px;
+      line-height: 1;
+      padding: 0 4px;
+      cursor: pointer;
+    }
+    .welcome-close:hover {
+      color: #fff;
+    }
+    .welcome-tips {
+      margin: 0;
+      padding-left: 18px;
+      color: #c9d1df;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .welcome-tips li {
+      font-size: 12px;
+    }
+    kbd {
+      display: inline-block;
+      padding: 2px 5px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+      color: #e6edf3;
+      background: #232d3f;
+      border: 1px solid #3d4a63;
+      border-radius: 4px;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+    }
+    .welcome-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      gap: 8px;
+    }
+    .welcome-link {
+      background: none;
+      border: none;
+      color: #79a8ff;
+      font-size: 11.5px;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .welcome-link:hover {
+      color: #9ec2ff;
+    }
+    .welcome-btn {
+      background: #2563eb;
+      color: #fff;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .welcome-btn:hover {
+      background: #1d4ed8;
+    }
   </style>
 </head>
 <body>
@@ -127,6 +222,22 @@
     </div>
     <div id="status" class="visually-hidden" role="status"></div>
   </header>
+  <div id="welcome-banner" class="welcome-banner" style="display: none;">
+    <div class="welcome-content">
+      <div class="welcome-header">
+        <strong>💡 Getting Started with Tabby</strong>
+        <button id="dismiss-welcome" class="welcome-close" type="button" aria-label="Dismiss guide">&times;</button>
+      </div>
+      <ul class="welcome-tips">
+        <li>Press <kbd id="shortcut-hint">Cmd + Shift + K</kbd> to open or close Tabby anytime</li>
+        <li>Pin Tabby to your toolbar from Chrome's extensions menu (🧩) for 1-click access</li>
+      </ul>
+      <div class="welcome-footer">
+        <button id="open-shortcuts" class="welcome-link" type="button">⚙️ Customize shortcuts ↗</button>
+        <button id="got-it-btn" class="welcome-btn" type="button">Got it</button>
+      </div>
+    </div>
+  </div>
   <div id="frame-container">
     <iframe
       id="provider-frame"
