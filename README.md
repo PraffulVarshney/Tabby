@@ -14,7 +14,7 @@ Tabby is a Manifest V3 Chrome Extension that brings your favorite AI assistants 
 
 - **Side-by-Side Context:** A native Chrome side panel that stays beside the current tab, so you never lose context.
 - **Provider Switcher:** Easily switch between ChatGPT and Gemini on the fly.
-- **Keyboard Shortcuts:** Quick access using `Command+Shift+Y` (macOS) or `Ctrl+Shift+Y` (Windows/Linux).
+- **Keyboard Shortcuts:** Quick access using `Command+Shift+K` (macOS) or `Ctrl+Shift+K` (Windows/Linux).
 - **Persistent State:** Remembers your last selected provider automatically.
 
 

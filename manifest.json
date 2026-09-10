@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Tabby",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Use your ChatGPT or Gemini session from Chrome's side panel.",
-  "minimum_chrome_version": "141",
+  "minimum_chrome_version": "116",
   "permissions": [
     "sidePanel",
     "storage",
@@ -27,9 +27,9 @@
   "commands": {
     "_execute_action": {
       "suggested_key": {
-        "default": "Ctrl+Shift+Y",
-        "mac": "Command+Shift+Y",
-        "windows": "Ctrl+Shift+Y"
+        "default": "Ctrl+Shift+K",
+        "mac": "Command+Shift+K",
+        "windows": "Ctrl+Shift+K"
       }
     }
   },

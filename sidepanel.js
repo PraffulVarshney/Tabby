@@ -101,11 +101,8 @@ function checkLoadResult(provider, timedOut, loadId, retryCount = 0) {
 
     // A same-origin document is only expected while the iframe is resetting.
   } catch (error) {
-    if (timedOut) {
-      setStatus(`${provider.name} loaded in a cross-origin iframe`);
-    } else {
-      setStatus(`${provider.name} — ${error.message}`);
-    }
+    // Cross-origin restriction is expected and indicates the provider page loaded successfully
+    setStatus(`${provider.name} loaded`);
   }
 }
 
